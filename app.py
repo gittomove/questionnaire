@@ -6,12 +6,16 @@ from datetime import datetime
 from pathlib import Path
 from websockets.sync.client import connect
 from openai import OpenAI
+from dotenv import load_dotenv
 
+
+load_dotenv()
 app = Flask(__name__, template_folder='.')
 
 # Create uploads directory if it doesn't exist
 UPLOAD_FOLDER = 'uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
 
 # Soniox API configuration
 SONIOX_API_KEY = os.environ.get("SONIOX_API_KEY")
